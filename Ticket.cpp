@@ -10,7 +10,7 @@ Ticket::Ticket(int rid, int qt, int lid, TicketType t, int pc, int pr) {
     AT = -1;
     ST = -1;
     FT = -1;
-    status = PENDING;
+    status = WAITING;
 }
 
 string Ticket::getTypeString() {
@@ -24,8 +24,7 @@ string Ticket::getTypeString() {
 }
 
 void Ticket::printTicket() {
-    cout << getTypeString() << " RID=" << RID << " QT=" << QT
-        << " LID=" << LID << " PC=" << PC;
+    cout << getTypeString() << " RID=" << RID << " QT=" << QT << " LID=" << LID << " PC=" << PC;
     if (type == UR)
         cout << " PR=" << PR;
     cout << endl;
