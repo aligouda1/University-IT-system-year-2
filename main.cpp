@@ -1,5 +1,3 @@
-// University IT Support Management System - final phase (main)
-// All logic lives in the project classes; main only drives the simulation.
 #include <iostream>
 #include <fstream>
 #include <iomanip>
@@ -11,14 +9,13 @@ using namespace std;
 
 static const char* OUTPUT_FILE = "output.txt";
 
-// ---------- Interactive Mode screen ----------
 static void showState(Organizer& org, int now) {
     ITUnit& it = org.getITUnit();
     ProblemTable& pt = org.getProblemTable();
 
-    cout << "==============================" << endl;
+
     cout << "Current Minute: " << now << endl;
-    cout << "------ Waiting tickets (scheduling order) ------" << endl;
+    cout << "Waiting tickets (scheduling order)" << endl;
 
     cout << "UR (" << it.getWaitingUR().getCount() << "): ";
     for (PriNode<Ticket*>* n = it.getWaitingUR().getHeadNode(); n; n = n->getNext()) {
@@ -44,7 +41,7 @@ static void showState(Organizer& org, int now) {
     }
     cout << endl;
 
-    cout << "------ Technicians ------" << endl;
+    cout << "\t Technicians" << endl;
     cout << "Available: ST = " << it.getFreeST().getCount()
          << ", GT = " << it.getFreeGT().getCount() << endl;
     cout << "Working (" << it.getBusyTechnicians().getCount() << "): ";
@@ -56,18 +53,18 @@ static void showState(Organizer& org, int now) {
     }
     cout << endl;
 
-    cout << "------ Completed tickets (" << org.getCompleted().getCount() << ") ------" << endl;
+    cout << "\t Completed tickets (" << org.getCompleted().getCount() << ") " << endl;
     for (Node<Ticket*>* n = org.getCompleted().getFrontNode(); n; n = n->getNext())
         cout << n->getItem()->getRID() << " ";
     cout << endl;
 
-    cout << "------ Cancelled tickets (" << org.getCancelled().getCount() << ") ------" << endl;
+    cout << "\t Cancelled tickets (" << org.getCancelled().getCount() << ") " << endl;
     for (Node<Ticket*>* n = org.getCancelled().getFrontNode(); n; n = n->getNext())
         cout << n->getItem()->getRID() << " ";
     cout << endl;
 }
 
-// ---------- output file ----------
+// output file
 static bool writeOutputFile(Organizer& org, int T) {
     ofstream out(OUTPUT_FILE);
     if (!out.is_open())
