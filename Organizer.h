@@ -8,6 +8,8 @@
 #include "UrgentPQ.h"
 #include "BusyList.h"
 #include "ITUnit.h"
+#include <string>
+#include <vector>
 class Organizer {
 private:
     Queue<Ticket*> All_Requests;
