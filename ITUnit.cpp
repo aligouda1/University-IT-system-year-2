@@ -5,7 +5,7 @@ void ITUnit::addWaitingTicket(Ticket* t) {
 	if (t == nullptr) { return; }
 	switch (t->getType()) {
 	case UR:
-		Waiting_UR.enqueue(t);
+		Waiting_UR.enqueueUrgent(t)
 		break;
 	case SR:
 		Waiting_SR.enqueue(t);
