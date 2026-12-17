@@ -4,56 +4,60 @@
 #include <iostream>
 #include <string>
 #include "Defs.h"
-using namespace std;
 
 class Ticket {
-    int RID;            // request ID
-    int QT;             // request time
-    int LID;            // location ID
-    TicketType type;    // NR, SR or UR
-    int PC;             // problem code
-    int PR;             // priority (only for UR, otherwise 0)
-    int AT;             // assignment time (-1 until assigned)
-    int ST;             // service start time (-1 until started)
-    int FT;             // finish time (-1 until finished)
+private:
+    int RID;
+    int QT;
+    int LID;
+    TicketType type;
+    int PC;
+    int PR;
+    int AT;
+    int ST;
+    int FT;
+    int assignedTechID;
     TicketStatus status;
 
 public:
     Ticket(int rid, int qt, int lid, TicketType t, int pc, int pr = 0);
 
-    int getRID() {
+    int getRID() const { 
         return RID;
     }
-    int getQT() {
-        return QT;
+    int getQT() const {
+        return QT; 
     }
-    int getLID() {
+    int getLID() const {
         return LID;
     }
-    TicketType getType() {
-        return type;
+    TicketType getType() const {
+        return type; 
     }
-    int getPC() {
+    int getPC() const {
         return PC;
     }
-    int getPR() {
-        return PR;
+    int getPR() const {
+        return PR; 
     }
-    int getAT() {
+    int getAT() const {
         return AT;
     }
-    int getST() {
-        return ST;
+    int getST() const {
+        return ST; 
     }
-    int getFT() {
-        return FT;
+    int getFT() const { 
+        return FT; 
     }
-    TicketStatus getStatus() {
-        return status;
+    int getAssignedTechID() const {
+        return assignedTechID;
+    }
+    TicketStatus getStatus() const { 
+        return status; 
     }
 
     void setAT(int at) {
-        AT = at;
+        AT = at; 
     }
     void setST(int st) {
         ST = st;
@@ -61,27 +65,6 @@ public:
     void setFT(int ft) {
         FT = ft;
     }
-    void setStatus(TicketStatus s) {
-        status = s;
+    void setAssignedTechID(int id) {
+        assignedTechID = id; 
     }
-+    void printRID() {
-        cout << RID;
-    }
-
-    int getWaitingTime() {
-        return ST - QT;
-    }
-    int getResolutionTime() {
-        return FT - QT;
-    }
-
-    string getTypeString(); {
-
-        void printTicket();
-
-    }
-
- 
-};
-
-#endif
