@@ -20,6 +20,11 @@ private:
     int locationCount;
     ProblemCode** problemCodes;
     int pcCount;
+int numNR = 0;
+int numSR = 0;
+int numUR = 0;
+vector<Ticket*> ownedTickets;
+vector<Technician*> ownedTechnicians;
 public:
     Organizer();
     ~Organizer();
