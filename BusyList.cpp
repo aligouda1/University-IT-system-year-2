@@ -1,44 +1,58 @@
 #include "BusyList.h"
 #include "Ticket.h"
-using namespace std;
-bool BusyList::finishesBefore(Technician* a, Technician* b) {
+
+bool BusyList::finishesBefore(Technician* a, Technician* b) const {
     if (a->getFinishTime() != b->getFinishTime())
         return a->getFinishTime() < b->getFinishTime();
-    return a->getAssignedTicket()->getRID() < b->getAssignedTicket()->getRID();
+
+    Ticket* ta = a->getAssignedTicket();
+    Ticket* tb = b->getAssignedTicket();
+    if (ta == nullptr) return false;
+    if (tb == nullptr) return true;
+    return ta->getRID() < tb->getRID();
 }
+
 void BusyList::enqueueBusy(Technician* tech) {
-    PriNode<Technician*>* newNode = new PriNode<Technician*>(tech);
-    if (head == nullptr || finishesBefore(tech, head->getItem())) {
+    if (tech == nullptr) return;
+
+    PriNode<Technician*>* newNode =
+        new PriNode<Technician*>(tech, tech->getFinishTime());
+
+    if (head == nullptr || finishesBefore(tech, head->getData())) {
         newNode->setNext(head);
         head = newNode;
-        count++;
-        return;
+    } else {
+        PriNode<Technician*>* current = head;
+        while (current->getNext() != nullptr &&
+               !finishesBefore(tech, current->getNext()->getData())) {
+            current = current->getNext();
+        }
+        newNode->setNext(current->getNext());
+        current->setNext(newNode);
     }
-    PriNode<Technician*>* curr = head;
-    while (curr->getNext() != nullptr && !finishesBefore(tech, curr->getNext()->getItem())) {
-        curr = curr->getNext();
-    }
-    newNode->setNext(curr->getNext());
-    curr->setNext(newNode);
-    count++;
+    ++count;
 }
+
 Technician* BusyList::removeByTicketID(int rid) {
-    PriNode<Technician*>* prev = nullptr;
-    PriNode<Technician*>* curr = head;
-    while (curr != nullptr) {
-        Technician* tech = curr->getItem();
-        Ticket* t = tech->getAssignedTicket();
-        if (t != nullptr && t->getRID() == rid) {
-            if (prev == nullptr)               
-                head = curr->getNext();
-            else                               
-                prev->setNext(curr->getNext());
-            delete curr;                       
-            count--;
+    PriNode<Technician*>* previous = nullptr;
+    PriNode<Technician*>* current = head;
+
+    while (current != nullptr) {
+        Technician* tech = current->getData();
+        Ticket* ticket = (tech == nullptr) ? nullptr : tech->getAssignedTicket();
+
+        if (ticket != nullptr && ticket->getRID() == rid) {
+            if (previous == nullptr)
+                head = current->getNext();
+            else
+                previous->setNext(current->getNext());
+
+            delete current;
+            --count;
             return tech;
         }
-        prev = curr;
-        curr = curr->getNext();
+        previous = current;
+        current = current->getNext();
     }
-    return nullptr;                            
+    return nullptr;
 }
