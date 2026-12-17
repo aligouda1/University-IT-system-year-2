@@ -1,29 +1,30 @@
 #include "NRQueue.h"
-using namespace std;
+
 Ticket* NRQueue::removeByID(int rid) {
-    Node<Ticket*>* prev = nullptr;
-    Node<Ticket*>* curr = frontPtr;
-    while (curr != nullptr) {
-        if (curr->getItem()->getRID() == rid) {
-            Ticket* t = curr->getItem();
-            if (prev == nullptr)               
-                frontPtr = curr->getNext();
-            else                               
-                prev->setNext(curr->getNext());
-            if (curr == backPtr)               
-                backPtr = prev;
-            delete curr;
-            count--;
-            return t;
+    Node<Ticket*>* previous = nullptr;
+    Node<Ticket*>* current = front;
+
+    while (current != nullptr) {
+        Ticket* ticket = current->getItem();
+        if (ticket != nullptr && ticket->getRID() == rid) {
+            if (previous == nullptr)
+                front = current->getNext();
+            else
+                previous->setNext(current->getNext());
+
+            if (current == back)
+                back = previous;
+
+            delete current;
+            --count;
+            return ticket;
         }
-        prev = curr;
-        curr = curr->getNext();
+        previous = current;
+        current = current->getNext();
     }
-    return nullptr;                            
+    return nullptr;
 }
 
-Ticket* NRQueue::getAnyWaitingTicket() {
-    if (frontPtr == nullptr)
-        return nullptr;
-    return frontPtr->getItem();
+Ticket* NRQueue::getWaitingTicket() const {
+    return (front == nullptr) ? nullptr : front->getItem();
 }
