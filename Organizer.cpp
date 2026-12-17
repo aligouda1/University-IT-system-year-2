@@ -21,8 +21,7 @@ void Organizer::moveToCancelled(Ticket* t){
 }
 void Organizer::assignTicketToTech(Technician* tech,Ticket* t,int finishTime){
     t->setStatus(IN_SERVICE);
-    tech->setAssignedTicket(t);
-    tech->setFinishTime(finishTime);
+    tech->assignTicket(t, finishTime);
     Busy_Technicians.enqueueBusy(tech);
 }
 void Organizer::releaseTechnician(Technician* tech){
