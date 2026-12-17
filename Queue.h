@@ -22,17 +22,17 @@ public:
     }
 
     // check if queue is empty
-    bool isEmpty() {
+    bool isEmpty()const  {
         return front == nullptr;
     }
 
     // return number of items
-    int getCount() {
+    int getCount()const  {
         return count;
     }
 
     // add item to the back
-    void enqueue(T value) {
+    void enqueue(const T& value) {
         Node<T>* newNode = new Node<T>(value);
 
         if (isEmpty()) {
