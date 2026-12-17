@@ -34,5 +34,9 @@ public:
     void moveToCancelled(Ticket* t);
     void assignTicketToTech(Technician* tech, Ticket* t, int finishTime);
     void releaseTechnician(Technician* tech);
+bool loadInputFile(const string& filename);
+void assignTicketToTech(Technician* tech, Ticket* ticket,
+                        int currentTime, int duration);
+void releaseTechnician(Technician* tech, int currentTime);
 };
 #endif
