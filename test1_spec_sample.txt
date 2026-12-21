@@ -1,14 +1,14 @@
-3
-CSAI LAB1 ADMIN
-3
-B 3
-B 4
-H 5
-1 2
-4
-NR 1 1 1 1
-SR 1 2 2 3
-UR 1 3 3 1 9
-NR 2 4 2 1
-1
-3 4
+3                      // number of locations
+CSAI LAB1 ADMIN        // names of the 3 locations (LID 1, 2, 3)
+3                      // number of problem types
+B 3                    // problem type 1: category B (basic), takes 3 minutes
+B 4                    // problem type 2: category B, takes 4 minutes
+H 5                    // problem type 3: category H (hardware), takes 5 minutes
+1 2                    // 1 specialist technician, 2 general technicians
+4                      // number of requests
+NR 1 1 1 1             // request 1
+SR 1 2 2 3             // request 2
+UR 1 3 3 1 9           // request 3
+NR 2 4 2 1             // request 4
+1                      // number of cancellation records
+3 4                    //cancellation record
