@@ -73,7 +73,7 @@ static bool writeOutputFile(Organizer& org, int T) {
     // completed rows (queue is already in FT, then RID order)
     out << "FT RID QT WT ST AT TID LID\n";
     int doneNR = 0, doneSR = 0, doneUR = 0;
-    long long sumWT = 0, sumRT = 0;
+    int sumWT = 0, sumRT = 0;
     for (Node<Ticket*>* n = org.getCompleted().getFrontNode(); n; n = n->getNext()) {
         Ticket* t = n->getItem();
         out << t->getFT() << " " << t->getRID() << " " << t->getQT() << " "
@@ -96,7 +96,7 @@ static bool writeOutputFile(Organizer& org, int T) {
     }
 
     int techCount = org.getTechnicians().getCount();
-    long long totalBusy = 0;
+    int totalBusy = 0;
     for (Node<Technician*>* n = org.getTechnicians().getFrontNode(); n; n = n->getNext())
         totalBusy += n->getItem()->getBusyTime();
 
